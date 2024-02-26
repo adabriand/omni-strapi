@@ -787,6 +787,7 @@ export interface ApiAuthorAuthor extends Schema.CollectionType {
     singularName: 'author';
     pluralName: 'authors';
     displayName: 'Author';
+    description: '';
   };
   options: {
     draftAndPublish: true;
@@ -795,7 +796,7 @@ export interface ApiAuthorAuthor extends Schema.CollectionType {
     name: Attribute.String;
     slug: Attribute.String;
     image: Attribute.Media;
-    bio: Attribute.RichText;
+    bio: Attribute.Blocks;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
     publishedAt: Attribute.DateTime;
@@ -916,6 +917,8 @@ export interface ApiPostPost extends Schema.CollectionType {
       'oneToOne',
       'api::author.author'
     >;
+    youtubeId: Attribute.String;
+    body: Attribute.Blocks;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
     publishedAt: Attribute.DateTime;

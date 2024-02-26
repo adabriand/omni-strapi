@@ -45,6 +45,12 @@
       "type": "relation",
       "relation": "oneToOne",
       "target": "api::author.author"
+    },
+    "youtubeId": {
+      "type": "string"
+    },
+    "body": {
+      "type": "blocks"
     }
   }
 }
