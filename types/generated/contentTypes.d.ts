@@ -871,6 +871,11 @@ export interface ApiGenreGenre extends Schema.CollectionType {
     >;
     description: Attribute.Text;
     slug: Attribute.String;
+    genre_groups: Attribute.Relation<
+      'api::genre.genre',
+      'manyToMany',
+      'api::genre-group.genre-group'
+    >;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
     publishedAt: Attribute.DateTime;
@@ -882,6 +887,41 @@ export interface ApiGenreGenre extends Schema.CollectionType {
       Attribute.Private;
     updatedBy: Attribute.Relation<
       'api::genre.genre',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+  };
+}
+
+export interface ApiGenreGroupGenreGroup extends Schema.CollectionType {
+  collectionName: 'genre_groups';
+  info: {
+    singularName: 'genre-group';
+    pluralName: 'genre-groups';
+    displayName: 'GenreGroup';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    name: Attribute.String;
+    genres: Attribute.Relation<
+      'api::genre-group.genre-group',
+      'manyToMany',
+      'api::genre.genre'
+    >;
+    createdAt: Attribute.DateTime;
+    updatedAt: Attribute.DateTime;
+    publishedAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::genre-group.genre-group',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    updatedBy: Attribute.Relation<
+      'api::genre-group.genre-group',
       'oneToOne',
       'admin::user'
     > &
@@ -935,6 +975,7 @@ export interface ApiSettingSetting extends Schema.SingleType {
     singularName: 'setting';
     pluralName: 'settings';
     displayName: 'Setting';
+    description: '';
   };
   options: {
     draftAndPublish: true;
@@ -950,6 +991,7 @@ export interface ApiSettingSetting extends Schema.SingleType {
     twitterUrl: Attribute.String;
     metaDescription: Attribute.String;
     openGraphImage: Attribute.Media;
+    longDescription: Attribute.Blocks;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
     publishedAt: Attribute.DateTime;
@@ -989,6 +1031,7 @@ declare module '@strapi/types' {
       'api::author.author': ApiAuthorAuthor;
       'api::color.color': ApiColorColor;
       'api::genre.genre': ApiGenreGenre;
+      'api::genre-group.genre-group': ApiGenreGroupGenreGroup;
       'api::post.post': ApiPostPost;
       'api::setting.setting': ApiSettingSetting;
     }

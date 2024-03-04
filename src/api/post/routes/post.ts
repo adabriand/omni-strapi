@@ -3,21 +3,9 @@
  */
 
 import { factories } from "@strapi/strapi";
+import { customRouter } from "../../../utils/custom-router";
 
 const defaultRouter = factories.createCoreRouter("api::post.post");
-
-const customRouter = (innerRouter, extraRoutes = []) => {
-  let routes;
-  return {
-    get prefix() {
-      return innerRouter.prefix;
-    },
-    get routes() {
-      if (!routes) routes = innerRouter.routes.concat(extraRoutes);
-      return routes;
-    },
-  };
-};
 
 const myExtraRoutes = [
   {

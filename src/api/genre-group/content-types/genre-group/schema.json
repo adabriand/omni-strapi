@@ -1,0 +1,24 @@
+{
+  "kind": "collectionType",
+  "collectionName": "genre_groups",
+  "info": {
+    "singularName": "genre-group",
+    "pluralName": "genre-groups",
+    "displayName": "GenreGroup"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string"
+    },
+    "genres": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::genre.genre",
+      "inversedBy": "genre_groups"
+    }
+  }
+}

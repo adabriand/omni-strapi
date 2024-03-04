@@ -31,6 +31,12 @@
     },
     "slug": {
       "type": "string"
+    },
+    "genre_groups": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::genre-group.genre-group",
+      "mappedBy": "genres"
     }
   }
 }
