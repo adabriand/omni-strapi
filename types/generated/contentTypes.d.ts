@@ -781,6 +781,40 @@ export interface PluginUsersPermissionsUser extends Schema.CollectionType {
   };
 }
 
+export interface ApiAnimatedBackgroundAnimatedBackground
+  extends Schema.CollectionType {
+  collectionName: 'animated_backgrounds';
+  info: {
+    singularName: 'animated-background';
+    pluralName: 'animated-backgrounds';
+    displayName: 'AnimatedBackground';
+    description: '';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    gifFile: Attribute.Media & Attribute.Required;
+    authorLink: Attribute.String;
+    authorName: Attribute.String;
+    createdAt: Attribute.DateTime;
+    updatedAt: Attribute.DateTime;
+    publishedAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::animated-background.animated-background',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    updatedBy: Attribute.Relation<
+      'api::animated-background.animated-background',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+  };
+}
+
 export interface ApiAuthorAuthor extends Schema.CollectionType {
   collectionName: 'authors';
   info: {
@@ -959,6 +993,7 @@ export interface ApiPostPost extends Schema.CollectionType {
     >;
     youtubeId: Attribute.String;
     body: Attribute.Blocks;
+    bpm: Attribute.Integer;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
     publishedAt: Attribute.DateTime;
@@ -1028,6 +1063,7 @@ declare module '@strapi/types' {
       'plugin::users-permissions.permission': PluginUsersPermissionsPermission;
       'plugin::users-permissions.role': PluginUsersPermissionsRole;
       'plugin::users-permissions.user': PluginUsersPermissionsUser;
+      'api::animated-background.animated-background': ApiAnimatedBackgroundAnimatedBackground;
       'api::author.author': ApiAuthorAuthor;
       'api::color.color': ApiColorColor;
       'api::genre.genre': ApiGenreGenre;

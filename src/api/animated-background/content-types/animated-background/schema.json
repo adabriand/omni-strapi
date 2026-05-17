@@ -1,0 +1,31 @@
+{
+  "kind": "collectionType",
+  "collectionName": "animated_backgrounds",
+  "info": {
+    "singularName": "animated-background",
+    "pluralName": "animated-backgrounds",
+    "displayName": "AnimatedBackground",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "gifFile": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": [
+        "images",
+        "files"
+      ]
+    },
+    "authorLink": {
+      "type": "string"
+    },
+    "authorName": {
+      "type": "string"
+    }
+  }
+}

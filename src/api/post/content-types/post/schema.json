@@ -51,6 +51,9 @@
     },
     "body": {
       "type": "blocks"
+    },
+    "bpm": {
+      "type": "integer"
     }
   }
 }
