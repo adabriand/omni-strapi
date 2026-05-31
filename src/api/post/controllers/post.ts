@@ -23,14 +23,20 @@ module.exports = factories.createCoreController(
     },
 
     /**
-     * GET /api/posts/search?q=...
-     * Busca acento/pontuação-insensível em trackTitle + artist, por token
-     * (todos os tokens presentes, em qualquer ordem, cruzando os dois campos).
-     * Usa a extensão `unaccent` (Postgres); cai para acento-sensível se ela
-     * não existir. Aceita `populate`/`fields` e paginação `pagination[start|limit]`
-     * (ou `start`/`limit`); retorna a forma REST padrão com `meta.pagination.total`.
+     * Sobrescreve o `find` do core (GET /api/posts). Usar a rota padrão evita a
+     * colisão de `/posts/search` com `GET /posts/:id` (que tratava "search" como
+     * id) — fonte das falhas em produção.
+     *
+     * Sem `q`: comportamento padrão (super.find). Com `q`: busca acento/pontuação/
+     * espaçamento-insensível em trackTitle + artist (forma por token + colapsada)
+     * via extensão `unaccent` (Postgres), com fallback acento-sensível. Aceita
+     * `populate`/`fields` e paginação `pagination[start|limit]`.
      */
-    async search(ctx) {
+    async find(ctx) {
+      // Sem termo de busca → comportamento padrão de listagem do core.
+      if (!ctx.query.q) {
+        return await super.find(ctx);
+      }
       // Normaliza o termo: NFD + remove acentos + minúsculas. Daí derivamos
       // DUAS formas (insensível a pontuação/espaçamento, sem fuzzy):
       //  - tokens: pontuação E espaço viram separador → multi-palavra em
