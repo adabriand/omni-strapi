@@ -13,6 +13,11 @@ const myExtraRoutes = [
     path: "/posts/find-by-slug/:slug",
     handler: "api::post.post.findBySlug",
   },
+  {
+    method: "GET",
+    path: "/posts/search",
+    handler: "api::post.post.search",
+  },
 ];
 
 module.exports = customRouter(defaultRouter, myExtraRoutes);

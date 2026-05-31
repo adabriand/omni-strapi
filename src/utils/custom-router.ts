@@ -5,7 +5,10 @@ export const customRouter = (innerRouter, extraRoutes = []) => {
       return innerRouter.prefix;
     },
     get routes() {
-      if (!routes) routes = innerRouter.routes.concat(extraRoutes);
+      // Extras ANTES dos core: rotas custom de 2 segmentos (ex.: /posts/search)
+      // precisam ser avaliadas antes do core GET /posts/:id, que casaria
+      // "search" como :id. Rotas de 3 segmentos (find-by-slug) não colidem.
+      if (!routes) routes = extraRoutes.concat(innerRouter.routes);
       return routes;
     },
   };
