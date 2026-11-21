@@ -112,3 +112,12 @@ exports
 dist
 build
 .strapi-updater.json
+
+############################
+# Scripts de post
+############################
+
+# JSONs de trabalho gerados por review-posts.js --export e new-post.js.
+# O example.json documenta o formato e fica versionado.
+scripts/posts/*.json
+!scripts/posts/example.json
