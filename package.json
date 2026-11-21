@@ -11,7 +11,8 @@
     "build": "strapi build",
     "develop": "strapi develop",
     "start": "strapi start",
-    "strapi": "strapi"
+    "strapi": "strapi",
+    "backup": "bash scripts/backup.sh"
   },
   "dependencies": {
     "@strapi/plugin-cloud": "4.19.1",
