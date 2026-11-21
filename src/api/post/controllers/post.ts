@@ -10,9 +10,12 @@ module.exports = factories.createCoreController(
   ({ strapi }) => ({
     async findBySlug(ctx) {
       const { slug } = ctx.params;
+      // O entityService não filtra rascunho por padrão (o core controller filtra).
+      // "live" vem depois do ctx.query para o cliente não pedir "preview".
       const query = {
-        filters: { slug },
         ...ctx.query,
+        filters: { slug },
+        publicationState: "live" as const,
       };
 
       const post = await strapi.entityService.findMany("api::post.post", query);
