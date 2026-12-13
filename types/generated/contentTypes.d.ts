@@ -963,6 +963,48 @@ export interface ApiGenreGroupGenreGroup extends Schema.CollectionType {
   };
 }
 
+export interface ApiPlaylistPlaylist extends Schema.CollectionType {
+  collectionName: 'playlists';
+  info: {
+    singularName: 'playlist';
+    pluralName: 'playlists';
+    displayName: 'Playlist';
+    description: 'Lista curada de faixas do acervo. A primeira s\u00E9rie \u00E9 o Relembre.';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    title: Attribute.String & Attribute.Required;
+    slug: Attribute.UID<'api::playlist.playlist', 'title'> & Attribute.Required;
+    series: Attribute.Enumeration<['relembre']> & Attribute.Required;
+    edition: Attribute.Integer;
+    description: Attribute.Text;
+    items: Attribute.Component<'playlist.item', true> &
+      Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      >;
+    createdAt: Attribute.DateTime;
+    updatedAt: Attribute.DateTime;
+    publishedAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::playlist.playlist',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    updatedBy: Attribute.Relation<
+      'api::playlist.playlist',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+  };
+}
+
 export interface ApiPostPost extends Schema.CollectionType {
   collectionName: 'posts';
   info: {
@@ -1068,6 +1110,7 @@ declare module '@strapi/types' {
       'api::color.color': ApiColorColor;
       'api::genre.genre': ApiGenreGenre;
       'api::genre-group.genre-group': ApiGenreGroupGenreGroup;
+      'api::playlist.playlist': ApiPlaylistPlaylist;
       'api::post.post': ApiPostPost;
       'api::setting.setting': ApiSettingSetting;
     }

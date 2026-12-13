@@ -1,0 +1,42 @@
+{
+  "kind": "collectionType",
+  "collectionName": "playlists",
+  "info": {
+    "singularName": "playlist",
+    "pluralName": "playlists",
+    "displayName": "Playlist",
+    "description": "Lista curada de faixas do acervo. A primeira série é o Relembre."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "series": {
+      "type": "enumeration",
+      "enum": ["relembre"],
+      "required": true
+    },
+    "edition": {
+      "type": "integer"
+    },
+    "description": {
+      "type": "text"
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "playlist.item",
+      "min": 1
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_playlist_items",
+  "info": {
+    "displayName": "Item",
+    "description": "Faixa de uma playlist, com a frase da edição"
+  },
+  "options": {},
+  "attributes": {
+    "post": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::post.post"
+    },
+    "note": {
+      "type": "text"
+    }
+  }
+}
