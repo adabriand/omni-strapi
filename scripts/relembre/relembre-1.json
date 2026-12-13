@@ -1,0 +1,80 @@
+{
+  "edition": 1,
+  "tracks": [
+    {
+      "slug": "clara-nunes-brasil-mestico-santuario-da-fe",
+      "artist": "Clara Nunes",
+      "trackTitle": "Brasil Mestiço, Santuário da Fé",
+      "year": 1980,
+      "genres": [
+        "Samba"
+      ],
+      "cover": "https://res.cloudinary.com/dvuu6uppp/image/upload/v1713835434/1200x1200bf_60_1_5246a4e607.webp",
+      "youtubeId": "HLePYZMTYk8",
+      "bpm": null,
+      "line": "Do álbum Brasil Mestiço, um tributo à diversidade cultural do Brasil.",
+      "captionArtist": ""
+    },
+    {
+      "slug": "joni-mitchell-night-ride-home",
+      "artist": "Joni Mitchell",
+      "trackTitle": "Night Ride Home",
+      "year": 1991,
+      "genres": [
+        "Folk",
+        "Singer-songwriter"
+      ],
+      "cover": "https://res.cloudinary.com/dvuu6uppp/image/upload/v1711585577/joni_michell_night_ride_home_album_cover_78b63bbfce.jpg",
+      "youtubeId": "qf3Mjlkj8uk",
+      "bpm": null,
+      "line": "Faixa-título de um álbum que fãs e crítica chamam de obra-prima subestimada.",
+      "captionArtist": "@jonimitchell"
+    },
+    {
+      "slug": "nas-ms-laury-hill-if-i-ruled-the-world-imagine-that",
+      "artist": "Nas, Ms. Lauryn Hill",
+      "trackTitle": "If I Ruled the World (Imagine That)",
+      "year": 1996,
+      "genres": [
+        "Hip-Hop/Rap",
+        "R&B"
+      ],
+      "cover": "https://res.cloudinary.com/dvuu6uppp/image/upload/v1746390168/nas_it_was_written_album_cover_d00b3ae780.webp",
+      "youtubeId": "mlp-IIG9ApU",
+      "bpm": null,
+      "line": "Single de It Was Written, com refrão de Lauryn Hill. Foi indicado ao Grammy.",
+      "captionArtist": "@nas, @mslaurynhill"
+    },
+    {
+      "slug": "lcd-soundsystem-all-my-friends",
+      "artist": "LCD Soundsystem",
+      "trackTitle": "All My Friends",
+      "year": 2007,
+      "genres": [
+        "Alternative Dance",
+        "Dance-punk",
+        "Post-punk Revival"
+      ],
+      "cover": "https://res.cloudinary.com/dvuu6uppp/image/upload/v1726364418/lcd_soundsystem_sound_of_silver_album_cover_c171aa9a34.webp",
+      "youtubeId": "aygY5OqMuKE",
+      "bpm": null,
+      "line": "Uma reflexão sobre o tempo e as amizades que mudam na vida adulta.",
+      "captionArtist": "@lcdsoundsystem"
+    },
+    {
+      "slug": "beach-house-space-song",
+      "artist": "Beach House",
+      "trackTitle": "Space Song",
+      "year": 2015,
+      "genres": [
+        "Dream pop",
+        "Indie Pop"
+      ],
+      "cover": "https://res.cloudinary.com/dvuu6uppp/image/upload/v1721757869/beach_house_depression_cherry_4d4eed0b20.webp",
+      "youtubeId": "RBtlPT23PTM",
+      "bpm": null,
+      "line": "Do álbum Depression Cherry, em que a banda volta a um som mais simples.",
+      "captionArtist": "@beaccchhoussse"
+    }
+  ]
+}
