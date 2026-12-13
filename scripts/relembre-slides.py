@@ -8,6 +8,7 @@ o vórtice do site ao fundo e o cartão do player do site por cima.
 - Um slide final: a pergunta, a lista numerada das faixas com o gênero de cada uma,
   o convite para comentar e o convite para ouvir no site.
 A capa animada da edição não sai daqui: ela é o artefato Motion "Relembre – capa animada do carrossel".
+A capa parada (para o TikTok) sai de scripts/relembre-capa.py.
 
 O vórtice, o vidro do cartão, o logo e a fonte vêm de scripts/story-video.py, que segue
 o omni-next (GilmoreVortex, BackgroundPlayerCard e liquidGlass).

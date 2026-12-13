@@ -1,0 +1,13 @@
+#stage { --ground:#050507; --main:#5A76FF; --second:#F4F4F5; --accent:#FF5A35; color:var(--second); font-family:var(--sans, system-ui, sans-serif);
+  --dark:#17171D; --paper:#E9E9EE; --sky:#9AA6FF; --peach:#FFB27D; --deep:#1C25CF; --ember:#D72414; --soft:#6B6B78; --shade:rgba(0,0,0,.45);
+  --violet:#C97BFF; --grape:#5E1D8F; --spruce:#7BE0BB; --mint:#CDF2E1; --pine:#1C8062; --sulphur:#F5C531; --halo:#FFD9B3 }
+.ground { position:absolute; inset:0; background:var(--ground) }
+.words { position:absolute; margin:0; display:flex; flex-direction:column; gap:18px } .words > * { margin:0 }
+.glass { box-sizing:border-box; padding:44px 48px; border-radius:28px; background:rgba(6,6,10,.64); border:1px solid rgba(255,255,255,.12); box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 8px 32px rgba(0,0,0,.3) }
+.chip { align-self:flex-start; padding:8px 20px; border-radius:999px; border:1px solid rgba(255,255,255,.28); font-size:26px; font-weight:600; letter-spacing:.1em }
+.line { font-size:190px; line-height:.95; font-weight:300; letter-spacing:-5px } .tag { font-size:60px; line-height:1.05; font-weight:300; letter-spacing:-1.5px; white-space:nowrap }
+.sub { font-size:36px; font-weight:300; color:color-mix(in srgb, var(--second) 72%, transparent) } .site { font-size:26px; font-weight:600; letter-spacing:.1em; color:color-mix(in srgb, var(--second) 50%, transparent) }
+.art { position:absolute; inset:0; width:100%; height:100%; overflow:visible }
+/* Aparelhos: os mesmos matizes do vortice, com menos saturacao e menos brilho, para o vortice continuar sendo a cor mais viva do quadro. */
+.capa-front { --main:#5C6AA6; --deep:#3A4378; --sky:#A7AED4; --accent:#C97A62; --ember:#9B5646; --peach:#DDB497; --paper:#DDD9D2; --dark:#1B1B22; --soft:#6E6C78;
+  --spruce:#7DB3A0; --mint:#BCD8CC; --pine:#3F6B5D; --violet:#9A84B8; --grape:#4B3968; --sulphur:#D2B261 }

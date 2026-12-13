@@ -8,9 +8,10 @@ description: Monta a edição semanal do Relembre, o carrossel de domingo do @om
 O Relembre é um carrossel do Instagram @omnimusics que sai aos domingos. Cada edição tem 7 itens:
 a capa animada, 5 slides de faixas antigas do acervo e um slide final com a pergunta.
 O usuário põe o áudio de cada faixa no app do Instagram ou do TikTok.
+O carrossel do TikTok não aceita vídeo junto com imagens. No TikTok, a capa entra como imagem parada (passo 6).
 
 Os scripts de seleção e de slides só leem o banco de **produção**, com uma conexão. O único que
-grava é o `relembre-playlist.js` (passo 7), e ele grava a playlist como rascunho. Nada é publicado
+grava é o `relembre-playlist.js` (passo 8), e ele grava a playlist como rascunho. Nada é publicado
 nem agendado sem a aprovação explícita do usuário para o texto e as imagens finais.
 
 A pasta `scripts/relembre/` guarda um JSON por edição. Ela é o registro das faixas já usadas:
@@ -62,16 +63,33 @@ publicar, apague o JSON dela.
    Peça ao usuário para salvar o MP4 em `~/Downloads/omni/relembre/relembre-<N>/`.
    Pronto quando `db_get` mostra `EDIÇÃO #<N>` nos dois documentos.
 
-6. **Pedir aprovação.** Mostre ao usuário:
+6. **Gerar a capa parada.**
+   O TikTok usa esta imagem no lugar da capa animada.
+   O script fotografa o último quadro da cena em 1080x1350, com o número da edição.
+   A imagem não sai do MP4, porque o MP4 exportado pode ter resolução menor.
+   A cena vem das cópias em `scripts/relembre-capa/`, e não do artefato.
+   Rode `python3 scripts/relembre-capa.py scripts/relembre/relembre-<N>.json`.
+   A capa sai em `~/Downloads/omni/relembre/relembre-<N>/relembre-<N>-0-capa.png`.
+   Se o MP4 já estiver na pasta, o script compara a capa com o último quadro do vídeo.
+   Abra a folha de comparação que o script indica.
+   Se o script avisar que a diferença passou do limite, a cena do Motion mudou depois da cópia.
+   Se o script parar com erro sobre a cena, a cópia também está desatualizada.
+   Nos dois casos, leia com `db_get` os documentos `modules/scene-capa.js`, `modules/shared.js`,
+   `modules/base.css`, `modules/scenes.json` e `modules/retyped.json`.
+   Ponha o campo `text` de cada documento no arquivo de mesmo nome em `scripts/relembre-capa/`.
+   Depois, rode o script de novo.
+   Pronto quando a capa mostra `EDIÇÃO #<N>` e a folha mostra o mesmo quadro nos dois lados.
+
+7. **Pedir aprovação.** Mostre ao usuário:
    - as 5 faixas, na ordem dos slides;
    - cada frase, com o trecho do post que a sustenta;
    - cada @, com o site de origem, e os artistas que ficaram sem @;
    - a legenda completa;
-   - a pasta dos slides e o link da capa animada.
+   - a pasta dos slides, com a capa parada, e o link da capa animada.
    Pronto quando o usuário aprova o texto e as imagens. Quem publica é o usuário.
    Depois da publicação, sugira um Story que reposte o carrossel com uma enquete simples.
 
-7. **Criar a playlist do site.**
+8. **Criar a playlist do site.**
    Só faça este passo se o content type Playlist já estiver em produção.
    Sem ele, o script para com erro e não grava nada.
    Rode `node scripts/relembre-playlist.js scripts/relembre/relembre-<N>.json --dry-run`.
