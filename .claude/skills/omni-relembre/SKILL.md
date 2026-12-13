@@ -46,7 +46,8 @@ publicar, apague o JSON dela.
 
 4. **Gerar os slides e a legenda.**
    Rode `python3 scripts/relembre-slides.py scripts/relembre/relembre-<N>.json`.
-   Os arquivos saem em `~/Downloads/relembre-<N>/`: os 6 slides e a `relembre-<N>-legenda.txt`.
+   Os arquivos saem em `~/Downloads/omni/relembre/relembre-<N>/`: os 6 slides e a `relembre-<N>-legenda.txt`.
+   Não passe `--out`: toda edição fica nessa pasta.
    Se uma frase passar de 3 linhas, o script para com erro: encurte a frase e rode de novo.
    Abra o slide final e uma folha com os 5 slides das faixas.
    Pronto quando cada slide mostra a capa, a faixa, o artista e a frase certos.
@@ -57,6 +58,7 @@ publicar, apague o JSON dela.
    Com `db_str_replace`, troque `EDIÇÃO #<N-1>` por `EDIÇÃO #<N>` nos documentos
    `modules/scene-capa.js` e `modules/scenes.json`.
    O usuário exporta o MP4 na página do artefato: 10 s, 1080x1350, sem som.
+   Peça ao usuário para salvar o MP4 em `~/Downloads/omni/relembre/relembre-<N>/`.
    Pronto quando `db_get` mostra `EDIÇÃO #<N>` nos dois documentos.
 
 6. **Pedir aprovação.** Mostre ao usuário:

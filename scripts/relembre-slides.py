@@ -24,7 +24,7 @@ O JSON sai de scripts/relembre-candidatas.js --edition e tem a forma:
 - "question" (opcional, no nível da edição) troca a pergunta do slide final e da legenda.
 A ordem de "tracks" é a ordem dos slides.
 
-Saída em <PASTA> (padrão: ~/Downloads/relembre-<N>):
+Saída em <PASTA> (padrão: ~/Downloads/omni/relembre/relembre-<N>):
   relembre-<N>-<i>-<slug>.png, relembre-<N>-<total+1>-pergunta.png e relembre-<N>-legenda.txt.
 Dependências: Pillow e numpy.
 """
@@ -72,7 +72,7 @@ ROW_TITLE_SIZE, ROW_ARTIST_SIZE = 13.5, 11.5
 ROW_GENRE_SIZE = META_SIZE
 REPLY = "Compartilhe conosco aqui nos comentários."
 REPLY_SIZE, REPLY_LH = 14, 1.35
-CTA = "OUÇA NO SITE — LINK NA BIO"
+CTA = "OUÇA NO SITE - LINK NA BIO"
 CTA_SIZE = 10.5
 
 WHITE = (255, 255, 255, 255)
@@ -294,15 +294,18 @@ def hashtag(genre):
 
 def caption(data):
     tracks = data["tracks"]
-    rows = [f'{i}. {t.get("captionArtist") or t["artist"]} — {t["trackTitle"]} ({t["year"]})' for i, t in enumerate(tracks, 1)]
+    # A legenda não usa travessão: artista e faixa ficam separados por hífen.
+    rows = [f'{i}. {t.get("captionArtist") or t["artist"]} - {t["trackTitle"]} ({t["year"]})' for i, t in enumerate(tracks, 1)]
     # Uma hashtag por faixa: o primeiro gênero de cada uma.
     tags = list(dict.fromkeys(hashtag(t["genres"][0]) for t in tracks))
     return "\n".join([
-        f"RELEMBRE #{data['edition']} 🪩 Essa faixa passou batida?",
-        f"{len(tracks)} faixas do acervo para ouvir de novo:",
+        f"RELEMBRE #{data['edition']} 🎶",
+        "Essa faixa passou batida?",
+        f"{len(tracks)} faixas para ouvir de novo:",
         "",
         *rows,
         "",
+        # O 🎶 fica no título; a linha de gêneros usa o 🎧, como a legenda do omni-novo-post.
         "🎧 Gêneros: " + " ".join(tags),
         "Ouça no site 👉 link na bio",
         f"{question(data)} {REPLY}",
@@ -320,7 +323,7 @@ def main():
     missing = [t["trackTitle"] for t in tracks if not t.get("line", "").strip()]
     if missing:
         raise SystemExit("Falta a frase (campo \"line\") de: " + ", ".join(missing))
-    out_dir = Path(args.out or Path.home() / "Downloads" / f"relembre-{edition}")
+    out_dir = Path(args.out or Path.home() / "Downloads" / "omni" / "relembre" / f"relembre-{edition}")
     out_dir.mkdir(parents=True, exist_ok=True)
     fonts = sv.Fonts()
     with tempfile.TemporaryDirectory() as tmp:
