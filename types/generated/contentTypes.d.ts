@@ -969,7 +969,7 @@ export interface ApiPlaylistPlaylist extends Schema.CollectionType {
     singularName: 'playlist';
     pluralName: 'playlists';
     displayName: 'Playlist';
-    description: 'Lista curada de faixas do acervo. A primeira s\u00E9rie \u00E9 o Relembre.';
+    description: 'Lista curada de faixas do acervo. As s\u00E9ries s\u00E3o o Relembre e a Retrospectiva.';
   };
   options: {
     draftAndPublish: true;
@@ -977,7 +977,8 @@ export interface ApiPlaylistPlaylist extends Schema.CollectionType {
   attributes: {
     title: Attribute.String & Attribute.Required;
     slug: Attribute.UID<'api::playlist.playlist', 'title'> & Attribute.Required;
-    series: Attribute.Enumeration<['relembre']> & Attribute.Required;
+    series: Attribute.Enumeration<['relembre', 'retrospectiva']> &
+      Attribute.Required;
     edition: Attribute.Integer;
     description: Attribute.Text;
     items: Attribute.Component<'playlist.item', true> &

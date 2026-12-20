@@ -5,7 +5,7 @@
     "singularName": "playlist",
     "pluralName": "playlists",
     "displayName": "Playlist",
-    "description": "Lista curada de faixas do acervo. A primeira série é o Relembre."
+    "description": "Lista curada de faixas do acervo. As séries são o Relembre e a Retrospectiva."
   },
   "options": {
     "draftAndPublish": true
@@ -23,7 +23,7 @@
     },
     "series": {
       "type": "enumeration",
-      "enum": ["relembre"],
+      "enum": ["relembre", "retrospectiva"],
       "required": true
     },
     "edition": {
