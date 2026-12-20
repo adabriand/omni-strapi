@@ -980,6 +980,7 @@ export interface ApiPlaylistPlaylist extends Schema.CollectionType {
     series: Attribute.Enumeration<['relembre', 'retrospectiva']> &
       Attribute.Required;
     edition: Attribute.Integer;
+    tagline: Attribute.String;
     description: Attribute.Text;
     items: Attribute.Component<'playlist.item', true> &
       Attribute.SetMinMax<

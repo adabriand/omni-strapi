@@ -29,6 +29,9 @@
     "edition": {
       "type": "integer"
     },
+    "tagline": {
+      "type": "string"
+    },
     "description": {
       "type": "text"
     },
